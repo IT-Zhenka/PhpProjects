@@ -1,0 +1,252 @@
+$font-family: 'Arial, sans-serif';
+$primary-color: #d00;
+$secondary-color: #111;
+$light-bg: #f8f9fa;
+$text-color: #333;
+$text-light: #555;
+$white: #fff;
+
+@mixin box-shadow($x:0, $y:4px, $blur:12px, $color:rgba(0,0,0,0.1)) {
+    box-shadow: $x $y $blur $color;
+}
+
+@mixin transition($prop: all, $time:0.3s, $ease:ease) {
+    transition: $prop $time $ease;
+}
+
+@mixin btn($bg:$primary-color, $color:$white) {
+    display: inline-block;
+    background: $bg;
+    color: $color;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    @include transition(background);
+    &:hover {
+        background: darken($bg, 10%);
+    }
+}
+
+body {
+    font-family: $font-family;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.top-bar {
+    background: $secondary-color;
+    color: $white;
+    padding: 5px 0;
+    font-size: 14px;
+
+    a {
+        color: $white;
+        margin-right: 15px;
+        text-decoration: none;
+    }
+
+    .top-right {
+        text-align: right;
+    }
+}
+
+header {
+    background: $primary-color;
+    padding: 15px 0;
+    color: $white;
+
+    .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: bold;
+        color: $white;
+    }
+
+    nav {
+        ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+
+            li a {
+                color: $white;
+                text-decoration: none;
+                font-weight: 500;
+                padding: 8px 14px;
+                border-radius: 6px;
+                @include transition(background);
+
+                &:hover {
+                    background: rgba(255, 255, 255, 0.2);
+                }
+            }
+        }
+    }
+
+    .cart {
+        display: flex;
+        align-items: center;
+        background: $white;
+        color: $text-color;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-weight: bold;
+        @include box-shadow(0,4px,10px,rgba(0,0,0,0.15));
+        @include transition(transform);
+        cursor: pointer;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+
+        .cart-icon {
+            font-size: 18px;
+            margin-right: 8px;
+        }
+    }
+}
+
+.banner {
+    background: url('https://i.pinimg.com/originals/02/e1/30/02e130363b36fe6c08ab9a94c213c4be.jpg') no-repeat center/cover;
+    color: $white;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.btn {
+    @include btn();
+    margin-top: 10px;
+}
+
+.features {
+    padding: 60px 20px;
+    background: $light-bg;
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+        text-align: center;
+    }
+
+    .feature {
+        background: $white;
+        padding: 25px 20px;
+        border-radius: 12px;
+        @include box-shadow();
+        @include transition(transform,0.3s);
+
+        &:hover {
+            transform: translateY(-5px);
+            @include box-shadow(0,8px,20px,rgba(0,0,0,0.15));
+        }
+
+        .icon {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 15px;
+            color: $primary-color;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: $text-color;
+        }
+
+        p {
+            font-size: 14px;
+            color: $text-light;
+        }
+    }
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.category {
+    text-align: center;
+    background: $white;
+    border-radius: 12px;
+    overflow: hidden;
+    @include box-shadow();
+    @include transition(transform);
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+
+    img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-bottom: 1px solid #eee;
+        @include transition(transform);
+
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+
+    h3 {
+        margin: 15px 0 10px;
+        font-size: 20px;
+        font-weight: bold;
+        color: $text-color;
+    }
+
+    .btn {
+        @include btn($primary-color, $white);
+        margin-bottom: 15px;
+    }
+}
+
+.products {
+    .product-grid {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .product-card {
+        text-align: center;
+        padding: 10px;
+        background: $white;
+        border-radius: 8px;
+        @include box-shadow(0,2px,8px,rgba(0,0,0,0.1));
+
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        .rating {
+            color: gold;
+            margin: 5px 0;
+        }
+    }
+}
+
+footer {
+    background: $secondary-color;
+    color: $white;
+    padding: 15px 0;
+    text-align: center;
+    margin-top: 20px;
+}
